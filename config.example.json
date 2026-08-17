@@ -1,0 +1,51 @@
+{
+  "notifiers": {
+    "telegram": {
+      "enabled": true,
+      "botTokenEnv": "TELEGRAM_BOT_TOKEN",
+      "chatIdEnv": "TELEGRAM_CHAT_ID"
+    },
+    "ntfy": {
+      "enabled": false,
+      "server": "https://ntfy.sh",
+      "topic": "my-secret-restock-topic",
+      "priority": "urgent"
+    },
+    "discord": {
+      "enabled": false,
+      "webhookUrlEnv": "DISCORD_WEBHOOK_URL"
+    }
+  },
+
+  "targets": [
+    {
+      "name": "Beispiel Shop A - JSON API",
+      "comment": "Bevorzugter Modus: die JSON-API, die der Shop selbst im Frontend nutzt (siehe README: 'API-Endpoint finden').",
+      "mode": "json",
+      "url": "https://shop-a.example.com/api/products/123456",
+      "method": "GET",
+      "intervalMs": 1500,
+      "jsonPath": "product.available",
+      "availableWhen": { "equals": true },
+      "cooldownMs": 120000
+    },
+    {
+      "name": "Beispiel Shop B - HTML Seite",
+      "comment": "Fallback wenn keine API gefunden wurde: einfacher HTML-Fetch + CSS-Selector/Text-Heuristik.",
+      "mode": "html",
+      "url": "https://shop-b.example.com/produkt/xyz",
+      "intervalMs": 3000,
+      "selector": "button.add-to-cart",
+      "availableWhen": { "selectorExists": true, "notContainsText": ["ausverkauft", "nicht verfügbar", "sold out"] },
+      "cooldownMs": 120000
+    }
+  ],
+
+  "defaults": {
+    "intervalMs": 2000,
+    "cooldownMs": 120000,
+    "requestTimeoutMs": 8000,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+    "maxConsecutiveErrorsBeforeWarning": 5
+  }
+}
